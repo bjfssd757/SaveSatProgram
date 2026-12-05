@@ -1,0 +1,22 @@
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_PROCESSOR sparc)
+
+set(RTEMS_PREFIX "$ENV{HOME}/rtems/6")
+set(RTEMS_BSP "sparc-rtems6-erc32")
+
+set(ENV{PKG_CONFIG_PATH} "${RTEMS_PREFIX}/lib/pkgconfig")
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(RTEMS REQUIRED ${RTEMS_BSP})
+
+set(CMAKE_C_COMPILER "${RTEMS_PREFIX}/bin/sparc-rtems6-gcc")
+set(CMAKE_CXX_COMPILER "${RTEMS_PREFIX}/bin/sparc-rtems6-g++")
+set(CMAKE_ASM_COMPILER "${RTEMS_PREFIX}/bin/sparc-rtems6-gcc")
+
+string(JOIN " " RTEMS_C_FLAGS_STR ${RTEMS_CFLAGS})
+string(JOIN " " RTEMS_LD_FLAGS_STR ${RTEMS_LDFLAGS})
+
+set(CMAKE_C_FLAGS_INIT "${RTEMS_C_FLAGS_STR}")
+set(CMAKE_CXX_FLAGS_INIT "${RTEMS_C_FLAGS_STR}")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "${RTEMS_LD_FLAGS_STR}")
+
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
