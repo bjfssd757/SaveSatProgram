@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include "drivers/camera.h"
 #include "drivers/gyro.h"
+#include "drivers/receiver.h"
+#include "drivers/sender.h"
 #include "drivers/wheel.h"
 #include "utils.h"
 #include "tasks/stability.h"
@@ -21,6 +23,7 @@ rtems_task Init(rtems_task_argument args)
     ssp_drv_whl_enable(ssp_drv_whl_get_idx_by_axis(SSP_AXIS_Y));
     ssp_drv_whl_enable(ssp_drv_whl_get_idx_by_axis(SSP_AXIS_Z));
 
+    ssp_drv_rx_enable();
     
     // ===== Init and start stablity task =====
     {
@@ -35,7 +38,7 @@ rtems_task Init(rtems_task_argument args)
     }
     // ========================================
 
-    
+
     printf("Hello from ERC32!\n\n");
 
     exit(0);
